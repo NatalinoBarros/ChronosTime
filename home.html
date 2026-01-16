@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Home • Controle de Projetos</title>
+        <link rel="stylesheet" href="css/style.css" />
+        <script src="js/home.js"></script>
+    </head>
+    <body class="page-home">
+      <div class="app">
+        <header class="topbar">
+          <div class="topbar-inner">
+            <div class="brand">
+              <div class="logo" aria-hidden="true"></div>
+              <div class="brand-text">
+                <strong>Controle de Projetos</strong>
+                <span>Dashboard</span>
+              </div>
+            </div>
+
+            <div class="search" role="search">
+              <input id="searchInput" type="search" placeholder="Buscar projeto, cliente, colaborador..." />
+            </div>
+
+            <div class="user">
+              <button class="icon-btn" id="btnToggleSidebar" type="button" aria-label="Abrir menu">
+                ☰
+              </button>
+
+              <span class="pill">🔒 Acesso seguro</span>
+              <div class="avatar" title="Usuário">NB</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="shell">
+          <!-- Sidebar -->
+          <aside class="sidebar" id="sidebar" aria-label="Menu lateral">
+            <div class="sidebar-head">
+              <div class="user-mini">
+                <div class="avatar avatar-sm">NB</div>
+                <div class="user-mini-text">
+                  <strong>Natalino</strong>
+                  <span>Developer</span>
+                </div>
+              </div>
+
+              <button class="icon-btn close-btn" id="btnCloseSidebar" type="button" aria-label="Fechar menu">
+                ✕
+              </button>
+            </div>
+
+            <nav class="menu">
+              <a class="menu-item active" href="#">
+                <span class="mi">🏠</span>
+                <span>Home</span>
+              </a>
+
+              <a class="menu-item" href="#">
+                <span class="mi">📁</span>
+                <span>Projetos</span>
+              </a>
+
+              <a class="menu-item" href="#">
+                <span class="mi">⏱️</span>
+                <span>Apontamento de horas</span>
+              </a>
+
+              <a class="menu-item" href="#">
+                <span class="mi">💸</span>
+                <span>Custos</span>
+              </a>
+
+              <a class="menu-item" href="#">
+                <span class="mi">📊</span>
+                <span>Relatórios</span>
+              </a>
+
+              <div class="menu-sep"></div>
+
+              <a class="menu-item" href="#">
+                <span class="mi">👥</span>
+                <span>Usuários</span>
+              </a>
+
+              <a class="menu-item" href="#">
+                <span class="mi">⚙️</span>
+                <span>Configurações</span>
+              </a>
+            </nav>
+
+            <div class="sidebar-foot">
+              <button class="btn btn-ghost w-100" onclick="logoff()" type="button">Sair</button>
+             
+             
+            </div>
+          </aside>
+
+          <!-- Overlay (mobile) -->
+          <div class="overlay" id="overlay"></div>
+
+          <!-- Conteúdo -->
+          <main class="container main">
+            <div class="header">
+              <div>
+                <h1>Visão geral</h1>
+                <p>Resumo rápido de projetos, horas e custos do período atual.</p>
+              </div>
+
+              <div class="actions">
+                <button class="btn" id="btnNewProject" type="button">+ Novo projeto</button>
+                <button class="btn btn-ghost" type="button">Exportar</button>
+                <button class="btn btn-ghost" type="button">Configurações</button>
+              </div>
+            </div>
+
+            <section class="grid">
+              <div class="card">
+                <div class="stats">
+                  <div class="stat">
+                    <div class="k">
+                      <span>Projetos ativos</span>
+                      <span class="tag">Hoje</span>
+                    </div>
+                    <div class="v" id="statActiveProjects">8</div>
+                    <div class="k">+2 vs. mês anterior</div>
+                  </div>
+
+                  <div class="stat">
+                    <div class="k">
+                      <span>Horas apontadas</span>
+                      <span class="tag">Semana</span>
+                    </div>
+                    <div class="v">124h</div>
+                    <div class="k">Meta: 160h</div>
+                  </div>
+
+                  <div class="stat">
+                    <div class="k">
+                      <span>Custo do período</span>
+                      <span class="tag">Mês</span>
+                    </div>
+                    <div class="v">R$ 42.380</div>
+                    <div class="k">Dentro do orçamento</div>
+                  </div>
+
+                  <div class="stat">
+                    <div class="k">
+                      <span>Risco / Alertas</span>
+                      <span class="tag">Monitoramento</span>
+                    </div>
+                    <div class="v">3</div>
+                    <div class="k">2 médios • 1 alto</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="content">
+                <section class="card">
+                  <h2 class="section-title">Projetos recentes</h2>
+
+                  <table class="table" aria-label="Projetos recentes">
+                    <thead>
+                      <tr>
+                        <th>Projeto</th>
+                        <th>Cliente</th>
+                        <th>Horas</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="projectsTable">
+                      <tr>
+                        <td>Portal IR</td>
+                        <td>Stars</td>
+                        <td>36h</td>
+                        <td><span class="status ok"><span class="dot"></span>Em dia</span></td>
+                      </tr>
+                      <tr>
+                        <td>Integração IDTrustee</td>
+                        <td>Fornecedor X</td>
+                        <td>18h</td>
+                        <td><span class="status warn"><span class="dot"></span>Atenção</span></td>
+                      </tr>
+                      <tr>
+                        <td>Controle de Horas</td>
+                        <td>Interno</td>
+                        <td>22h</td>
+                        <td><span class="status ok"><span class="dot"></span>Em dia</span></td>
+                      </tr>
+                      <tr>
+                        <td>Rateio iNET</td>
+                        <td>Operação</td>
+                        <td>12h</td>
+                        <td><span class="status bad"><span class="dot"></span>Risco</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+
+                <aside class="card">
+                  <h2 class="section-title">Ações rápidas</h2>
+
+                  <div class="list">
+                    <button class="item" type="button">
+                      <strong>Apontar horas</strong>
+                      <small>Registre horas por projeto e atividade.</small>
+                    </button>
+
+                    <button class="item" type="button">
+                      <strong>Registrar custo</strong>
+                      <small>Deslocamento, fornecedor, taxas, etc.</small>
+                    </button>
+
+                    <button class="item" type="button">
+                      <strong>Ver relatórios</strong>
+                      <small>Horas x orçamento, por cliente e por colaborador.</small>
+                    </button>
+                  </div>
+
+                  <div class="hint">
+                    Dica: apontamento diário reduz erro de estimativa e melhora o forecast.
+                  </div>
+                </aside>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+
+      <script> 
+          document.addEventListener("DOMContentLoaded", init);
+
+      </script>
+    </body>
+ 
+</html>

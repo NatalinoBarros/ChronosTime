@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="page-auth">
+  <main class="layout">
+    <section class="hero" aria-hidden="true">
+     
+      <h1>Bem-vindo de volta 👋</h1>
+      <p>
+        Faça login para acessar o painel de projetos, acompanhar horas, custos e relatórios.
+      </p>
+      <ul>
+        <li>Autenticação preparada para JWT</li>
+        <li>Layout responsivo e moderno</li>
+        <li>Campos com foco e validação nativa</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <strong>Controle de Projetos</strong>
+          <span>Entre com sua conta</span>
+        </div>
+      </div>
+
+      <form action="home.html">
+        <div class="field">
+          <label for="email">E-mail</label>
+          <div class="input">
+            <input id="email" name="email" type="email" placeholder="seuemail@empresa.com" autocomplete="email" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Senha</label>
+          <div class="input">
+            <input id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" minlength="6" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="check">
+            <input type="checkbox" name="remember" />
+            Manter conectado
+          </label>
+          <a class="link" href="#">Esqueci minha senha</a>
+        </div>
+
+        <button class="btn" type="submit">Entrar</button>
+
+        <div class="divider">ou</div>
+
+        <button class="btn btn-alt" type="button">Entrar com Google</button>
+
+        <p class="foot">
+          Não tem conta? <a href="#">Criar agora</a>
+        </p>
+
+        <p class="foot secure">
+            🔒 Acesso seguro
+        </p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
